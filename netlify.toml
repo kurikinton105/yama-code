@@ -1,0 +1,9 @@
+[build]
+  # Skip Dependabot previews. For other builds, require a known diff before skipping.
+  ignore = '''
+if [ "$CONTEXT" = deploy-preview ]; then
+  case "$HEAD" in dependabot/*) exit 0 ;; esac
+fi
+[ -n "$CACHED_COMMIT_REF" ] && [ -n "$COMMIT_REF" ] && [ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] || exit 1
+git diff --quiet --no-renames "$CACHED_COMMIT_REF" "$COMMIT_REF" -- ':/' ':(top,exclude).github/workflows' ':(top,exclude).github/dependabot.yml' ':(top,exclude)README.md'
+'''
